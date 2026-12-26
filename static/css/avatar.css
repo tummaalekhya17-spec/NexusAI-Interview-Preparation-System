@@ -1,0 +1,72 @@
+/* Original, articulated human-inspired illustration. Animation follows speech state,
+   not phoneme/video capture. No remote character files or heavyweight renderer. */
+#page-interview [hidden]{display:none!important}
+#page-interview .iv-left{padding:126px 20px 28px!important;justify-content:flex-start!important}
+#page-interview .wcam-wrap{top:14px!important;right:auto!important;left:16px!important;width:150px!important;height:100px!important}
+#page-interview .avc{width:min(100%,310px)}
+.avatar-stage{position:relative;width:310px;max-width:100%;height:370px;display:grid;place-items:center;overflow:hidden;border-radius:25px;background:radial-gradient(ellipse at 50% 34%,#36546d90 0,#182c4470 44%,#101c2e00 76%);isolation:isolate}
+.studio-halo{position:absolute;left:10%;right:10%;top:9%;height:72%;border:1px solid #9bd9f126;border-radius:48% 48% 35% 35%;box-shadow:0 0 40px #6eb7ee12,inset 0 0 30px #6eb7ee0b}
+.human-coach{position:relative;width:260px;height:330px;--skin:#dba47c;--skin-light:#f6caaa;--skin-shade:#ac705b;--hair:#352725;--hair-light:#745442;--jacket:#315e77;--jacket-dark:#172e43;--lapel:#4a7691;--tie:#dba86a;--iris:#4d5349;transition:filter .3s}
+.human-coach[data-coach=orbit]{--skin:#b88063;--skin-light:#e2ac8b;--skin-shade:#854d3c;--hair:#251e25;--hair-light:#514354;--jacket:#55577c;--jacket-dark:#292b42;--lapel:#72759d;--tie:#bfc9db;--iris:#543b32}
+.human-coach[data-coach=pixel]{--skin:#e3b69b;--skin-light:#ffe0c5;--skin-shade:#b17c65;--hair:#403029;--hair-light:#88644b;--jacket:#3e6b60;--jacket-dark:#23423f;--lapel:#578578;--tie:#e5c084;--iris:#526a5a}
+.human-shadow{position:absolute;bottom:0;left:32px;width:196px;height:20px;background:#060c17a6;filter:blur(7px);border-radius:50%}
+.human-rig{position:absolute;inset:0;transform-origin:50% 92%;animation:humanBreathe 4.5s ease-in-out infinite}
+.human-trousers{position:absolute;bottom:0;left:72px;width:116px;height:41px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,var(--jacket-dark),#334254 48%,#1a293c 51%,var(--jacket-dark))}
+.human-neck{position:absolute;left:109px;top:118px;width:42px;height:53px;background:linear-gradient(90deg,var(--skin-shade),var(--skin-light) 53%,var(--skin));border-radius:0 0 40% 40%}
+.human-jacket{position:absolute;left:58px;top:146px;width:144px;height:160px;border-radius:44px 44px 12px 12px;background:linear-gradient(104deg,var(--jacket-dark),var(--jacket) 45%,var(--jacket-dark));box-shadow:inset 0 1px 2px #ffffff35,0 9px 15px #0002;overflow:hidden}
+.human-shirt{position:absolute;left:44px;top:0;width:56px;height:133px;background:linear-gradient(90deg,#a9b5c3,#f2f3ed 46%,#b9c9d4);clip-path:polygon(0 0,100% 0,59% 100%,41% 100%)}
+.human-tie{position:absolute;left:64px;top:14px;width:16px;height:105px;background:linear-gradient(90deg,#6b5747,var(--tie) 45%,#927657);clip-path:polygon(10% 0,90% 0,70% 18%,100% 84%,50% 100%,0 84%,30% 18%)}
+.lapel{position:absolute;top:1px;width:48px;height:121px;background:linear-gradient(135deg,var(--lapel),var(--jacket));clip-path:polygon(22% 0,100% 0,100% 10%,63% 44%,90% 54%,100% 100%,9% 32%)}
+.lapel.left{left:27px;transform:scaleX(-1)}.lapel.right{right:27px}
+.jacket-pocket{position:absolute;right:9px;top:75px;width:31px;height:6px;border-top:2px solid #abc2cb90;background:#0e203a40;transform:rotate(-5deg)}
+.jacket-button{position:absolute;bottom:35px;left:70px;width:7px;height:7px;background:#c2d7e1;border:2px solid #4c6076;border-radius:50%}
+.human-arm{position:absolute;top:153px;width:37px;height:87px;border-radius:24px 24px 13px 13px;background:linear-gradient(90deg,var(--jacket-dark),var(--jacket) 67%,var(--lapel));transform-origin:50% 17px;box-shadow:0 3px 4px #0002;z-index:2}
+.human-arm.left{left:41px;transform:rotate(15deg)}.human-arm.right{right:41px;transform:rotate(-15deg)}
+.forearm{position:absolute;top:67px;width:33px;height:70px;left:2px;border-radius:14px 14px 9px 9px;background:linear-gradient(90deg,var(--jacket-dark),var(--jacket) 70%,var(--lapel));transform-origin:50% 12px}
+.human-arm.left .forearm{transform:rotate(-14deg)}.human-arm.right .forearm{transform:rotate(14deg)}
+.cuff{position:absolute;bottom:-2px;left:2px;right:2px;height:10px;border-radius:2px;background:linear-gradient(90deg,#b5c3c9,#f1f5f5,#b7c6d0)}
+.human-hand{position:absolute;left:4px;top:76%;width:25px;height:38px;border-radius:11px 11px 13px 13px;background:linear-gradient(90deg,var(--skin-shade),var(--skin-light) 65%,var(--skin));z-index:-1;box-shadow:inset -2px -3px 5px #ad70543c}
+.human-hand:after{content:'';position:absolute;left:-5px;top:5px;width:9px;height:19px;border-radius:9px;background:var(--skin);transform:rotate(-15deg)}
+.human-head{position:absolute;left:76px;top:13px;width:108px;height:125px;z-index:3;transform-origin:50% 80%}
+.hair-back{position:absolute;left:-4px;right:-4px;top:-5px;bottom:7px;background:linear-gradient(105deg,var(--hair),var(--hair-light) 52%,var(--hair));border-radius:48% 48% 35% 35%;box-shadow:0 4px 8px #0003}
+.human-ear{position:absolute;width:17px;height:31px;top:52px;background:radial-gradient(ellipse,var(--skin-shade),var(--skin) 70%);border-radius:50%;z-index:1}
+.human-ear.left{left:-9px}.human-ear.right{right:-9px}
+.human-face{position:absolute;inset:14px 4px 0;border-radius:42% 42% 44% 44% / 27% 27% 57% 57%;background:radial-gradient(ellipse at 45% 22%,var(--skin-light) 0%,var(--skin) 60%,var(--skin-shade) 100%);box-shadow:inset -5px -3px 7px #955f3f31;z-index:2;overflow:hidden}
+.face-light{position:absolute;inset:10px 22px 36px 15px;background:radial-gradient(ellipse,#ffeece44,transparent 70%)}
+.hair-front{position:absolute;inset:1px 0 auto;top:-1px;height:47px;background:linear-gradient(147deg,var(--hair-light),var(--hair) 76%);border-radius:52% 52% 10% 10%;clip-path:polygon(0 10%,100% 0%,100% 80%,87% 95%,83% 45%,70% 40%,40% 62%,14% 45%,4% 93%);z-index:3}
+.hair-part{position:absolute;top:9px;left:34px;width:49px;height:15px;border-top:2px solid #f1d2ad40;border-radius:50%;transform:rotate(-19deg);z-index:4}
+.brow{position:absolute;width:25px;height:6px;top:34px;border-top:3px solid var(--hair);border-radius:50%;z-index:4}
+.brow.left{left:13px;transform:rotate(-4deg)}.brow.right{right:13px;transform:rotate(4deg)}
+.human-eye{position:absolute;width:23px;height:12px;top:44px;border-radius:60% 60% 50% 50%;background:radial-gradient(circle at 53% 50%,#211c1e 0 15%,var(--iris) 17% 30%,#faf2e8 33% 75%);box-shadow:0 -1px 0 var(--skin-shade);animation:humanBlink 6s infinite}
+.human-eye.left{left:15px}.human-eye.right{right:15px}
+.human-nose{position:absolute;left:43px;top:44px;width:14px;height:27px;background:linear-gradient(100deg,#864d3720,var(--skin-light) 46%,var(--skin-shade));border-radius:60% 60% 45% 45%;box-shadow:1px 2px 2px #a2694833}
+.human-mouth{position:absolute;top:83px;left:36px;width:28px;height:7px;border-radius:30% 30% 60% 60%;background:linear-gradient(#a46a64,#693f42 50%,#b67b75);transform-origin:50% 10%;box-shadow:0 2px 2px #9c66582b}
+.face-chin{position:absolute;left:33px;top:96px;width:34px;height:8px;border-radius:50%;background:radial-gradient(ellipse,#fff7df35,transparent)}
+.human-coach.talking .human-head{animation:humanNod 2.9s ease-in-out infinite}
+.human-coach.talking .human-mouth{height:10px;background:linear-gradient(#542b32 0 75%,#d68a85);animation:humanSpeech .29s ease-in-out infinite alternate}
+.human-coach.talking .human-arm.left{animation:gestureLeft 3.2s ease-in-out infinite}
+.human-coach.talking .human-arm.right{animation:gestureRight 4.2s ease-in-out infinite}
+.human-coach.talking .human-arm.left .forearm{animation:elbowLeft 3.2s ease-in-out infinite}
+.human-coach.talking .human-arm.right .forearm{animation:elbowRight 4.2s ease-in-out infinite}
+.human-coach.listening .human-head{animation:listenNod 7s ease-in-out infinite}
+.digital-label{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 12px;border-radius:20px;background:#0c1b2cdb;border:1px solid #8dcbe332;font-size:.65rem;font-weight:700;letter-spacing:.11em;color:#b9def1}
+.digital-label span{display:inline-block;background:#6bd9b1;border-radius:50%;width:6px;height:6px;vertical-align:1px;margin-right:5px}
+.round-badge-new{margin:10px 0;color:#a4dcf6;font-size:.75rem;line-height:1.5;letter-spacing:.035em;font-weight:700}
+.question-context{margin:9px 0;color:#ebc591;font-size:.85rem;line-height:1.55;border-left:3px solid #dba769;padding:5px 12px;background:#b5802d15;border-radius:4px}
+.closing-panel{border:1px solid #6c829e66;background:#17283c;border-radius:18px;padding:22px;margin-top:18px;display:grid;gap:16px;color:#edf5ff}
+.closing-panel h3{margin:0;font-size:1.2rem}.closing-panel .hint{color:#b7c8da;line-height:1.55}.closing-panel textarea{width:100%;background:#0d192a;border:1px solid #607b95;border-radius:10px;color:#f1f5f9;padding:12px;resize:vertical;font:inherit;min-height:80px}
+.closing-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.closing-log{display:grid;gap:12px}.closing-log:empty{display:none}.closing-exchange{border-bottom:1px solid #748da644;padding:0 0 12px;line-height:1.55}
+.closing-candidate{font-weight:700;color:#f3d6aa}.closing-reply{margin-top:8px;color:#dcefff}
+@keyframes humanBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.007,1.013)}}
+@keyframes humanBlink{0%,43%,47%,91%,95%,100%{transform:scaleY(1)}45%,93%{transform:scaleY(.07)}}
+@keyframes humanSpeech{0%{transform:scale(1,.55)}50%{transform:scale(.83,1.4)}100%{transform:scale(.75,1.1)}}
+@keyframes humanNod{0%,100%{transform:rotate(-1deg)}45%{transform:rotate(2.5deg) translateY(2px)}}
+@keyframes listenNod{0%,75%,100%{transform:rotate(0)}83%{transform:rotate(3deg) translateY(2px)}}
+@keyframes gestureLeft{0%,100%{transform:rotate(15deg)}42%,65%{transform:rotate(48deg)}}
+@keyframes gestureRight{0%,100%{transform:rotate(-15deg)}30%,70%{transform:rotate(-52deg)}}
+@keyframes elbowLeft{0%,100%{transform:rotate(-14deg)}45%,62%{transform:rotate(-86deg)}}
+@keyframes elbowRight{0%,100%{transform:rotate(14deg)}30%,68%{transform:rotate(76deg)}}
+@media(max-width:900px){#page-interview .iv-left{padding:20px 12px 22px!important}#page-interview .wcam-wrap{top:12px!important;right:12px!important;left:auto!important;width:112px!important;height:78px!important;z-index:5}.avatar-stage{height:340px;max-width:100%}.human-coach{transform:scale(.9)}}
+@media(max-width:480px){#page-interview .iv-left{padding-top:95px!important}.avatar-stage{height:320px}.human-coach{transform:scale(.84)}}
+@media(prefers-reduced-motion:reduce){.human-coach *{animation:none!important}}

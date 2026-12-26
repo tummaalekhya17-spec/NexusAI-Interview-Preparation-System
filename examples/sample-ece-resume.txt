@@ -1,0 +1,5 @@
+ALEX DEMO — Synthetic resume for local project testing only
+Education: B.Tech Electronics and Communication Engineering
+Skills: Verilog, SystemVerilog, RTL Design, FPGA, ModelSim, Vivado, Digital Electronics, Embedded C, Python, HTML, CSS, JavaScript, Git
+Sample project: Traffic signal controller using a finite state machine. Designed RTL, wrote a testbench, simulated reset and state transitions, and documented expected results.
+Sample internship: Functional verification and simulation practice.

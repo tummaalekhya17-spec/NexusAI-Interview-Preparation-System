@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusAI · Engineering Interview Studio 5.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<!-- PDF.js for real PDF text extraction -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/portfolio.css">
+<link rel="stylesheet" href="/css/avatar.css">
+<link rel="stylesheet" href="/css/coaching.css">
+</head>
+<body>
+
+<div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="tc-wrap" id="toastWrap"></div>
+<div class="lov" id="loadOv"><div class="lsp"></div><div class="ltxt" id="loadTxt">Processing...</div></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nlogo" onclick="goTo('landing')">
+    <div class="nm">⚡</div><span class="nl">NexusAI</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="goTo('landing')">Home</a></li>
+    <li><a onclick="goTo('landing');document.querySelector('.fsec').scrollIntoView()">Features</a></li>
+    <li><a onclick="goTo('landing');document.querySelector('.hsec').scrollIntoView()">How It Works</a></li>
+  </ul>
+  <div class="nav-acts" id="navActs">
+    <button class="btn btn-ghost" onclick="goTo('login')">Login</button>
+    <button class="btn btn-primary" onclick="goTo('register')">Get Started</button>
+  </div>
+<button hidden id="mobileHome" class="btn btn-outline" onclick="goTo('dashboard')">Dashboard</button></nav>
+
+<!-- ====================================================
+     LANDING
+     ==================================================== -->
+<div id="page-landing" class="page active">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge"><div class="bdot"></div>Resume intelligence · Explainable assessment</div>
+      <h1 class="hero-title">Interview practice<br><span class="gt"><span class="la">with evidence</span></span></h1>
+      <p class="hero-sub">NexusAI extracts your real skills from your uploaded resume, ranks practice roles by skill coverage, then runs a role-based mock interview with voice input and a transparent practice rubric.</p>
+      <div class="hero-acts">
+        <button class="btn btn-primary btn-lg" onclick="goTo('register')">Create account →</button>
+        <button class="btn btn-outline btn-lg" onclick="demoLogin()">▶ Try Demo</button>
+      </div>
+      <div class="trust-row">
+        <div class="tb"><div class="tbi">📄</div><span>Real PDF Parse</span></div>
+        <div class="tb"><div class="tbi">🎤</div><span>Live STT</span></div>
+        <div class="tb"><div class="tbi">📷</div><span>Live Webcam</span></div>
+        <div class="tb"><div class="tbi">🗣️</div><span>TTS Avatar</span></div>
+        <div class="tb"><div class="tbi">🧠</div><span>Skill Matcher</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hglow"></div>
+      <div class="ai-face-c">
+        <div class="ai-ring r1"></div><div class="ai-ring r2"></div>
+        <div class="ai-sphere">🤖
+          <div class="fc">
+            <div class="fchip">Skill extraction</div>
+            <div class="fchip">Optional speech input</div>
+            <div class="fchip">Answer-level evidence</div>
+            <div class="fchip">Optional webcam</div>
+          </div>
+        </div>
+        <div class="mini3">
+          <div class="mc"><span class="mci">📄</span><div class="mcl">PDF → Skills</div></div>
+          <div class="mc"><span class="mci">🎤</span><div class="mcl">Speech→Text</div></div>
+          <div class="mc"><span class="mci">📈</span><div class="mcl">Live Score</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fsec">
+    <div class="sh">
+      <div class="stag">Real Technology</div>
+      <h2 class="stitle">Practice <span class="gt">with a purpose</span></h2>
+      <p class="ssub">Role templates, resume skill matching, and a transparent rubric. Results are practice feedback, not hiring decisions.</p>
+    </div>
+    <div class="fgrid">
+      <div class="fcard"><div class="fiw">📄</div><h3>PDF Resume Parser</h3><p>PDF.js extracts raw text from your uploaded resume. A vocabulary-based JavaScript matcher finds skill terms in the document.</p></div>
+      <div class="fcard"><div class="fiw">💼</div><h3>Dynamic Job Matching</h3><p>Match Score = (matched skills / required skills) × 100. Computed live per user. Review requirements before choosing a role.</p></div>
+      <div class="fcard"><div class="fiw">📷</div><h3>Live Webcam Feed</h3><p>navigator.mediaDevices.getUserMedia captures your real webcam. Check frame brightness locally without recording video.</p></div>
+      <div class="fcard"><div class="fiw">🎤</div><h3>Speech-to-Text</h3><p>Web Speech API converts your voice to text in real time. Check the transcript before submitting.</p></div>
+      <div class="fcard"><div class="fiw">🗣️</div><h3>TTS AI Avatar</h3><p>SpeechSynthesis API makes the avatar speak every question aloud.</p></div>
+      <div class="fcard"><div class="fiw">📊</div><h3>Live Analysis Engine</h3><p>Question-level concept coverage, answer depth, and text clarity. Speech pace appears only when recorded.</p></div>
+    </div>
+  </section>
+
+  <section class="hsec">
+    <div class="sh">
+      <div class="stag">Process</div>
+      <h2 class="stitle">From upload to <span class="gt">scored report</span></h2>
+    </div>
+    <div class="sgrid">
+      <div class="sitem"><div class="snum">01</div><div class="stit">Upload PDF Resume</div><div class="sdesc">PDF.js parses your file. NLP extracts only skills that exist in your resume text.</div></div>
+      <div class="sitem"><div class="snum">02</div><div class="stit">Compare roles</div><div class="sdesc">Real-time match scores calculated. Review the matched and missing requirements on each card.</div></div>
+      <div class="sitem"><div class="snum">03</div><div class="stit">Multi-Round AI Interview</div><div class="sdesc">Untimed rounds cover resume introduction, technical, managerial, group discussion where applicable, and HR. Questions adapt to your previous answers.</div></div>
+      <div class="sitem"><div class="snum">04</div><div class="stit">Review your answers</div><div class="sdesc">Scores from your actual transcript: filler words, WPM, keyword match, response completeness indicators.</div></div>
+    </div>
+  </section>
+
+  <section class="cta-sec">
+    <div class="cta-c">
+      <div class="cta-t">Ready for an evidence-first mock interview?</div>
+      <div class="cta-s">Practice reports are stored in your account database. Webcam video is never recorded by NexusAI.</div>
+      <button class="btn btn-primary btn-lg" onclick="goTo('register')">Start Free — Upload Resume →</button>
+    </div>
+  </section>
+  <footer><p>© 2024 NexusAI Inc. Real Intelligence, No Shortcuts.</p><p>PDF.js · Web Speech API · SpeechSynthesis · Skill Matcher</p></footer>
+</div>
+
+<!-- ====================================================
+     LOGIN
+     ==================================================== -->
+<div id="page-login" class="page">
+  <div class="acard">
+    <div class="alogo"><div class="ali">⚡</div><div class="atitle">Welcome back</div><div class="asub">Sign into NexusAI</div></div>
+    <form onsubmit="handleLogin(event)">
+      <div class="fg"><label class="fl">Email</label><input type="email" class="fi" id="lemail" placeholder="you@example.com" required></div>
+      <div class="fg"><label class="fl">Password</label>
+        <div class="pw-w"><input type="password" class="fi" id="lpw" placeholder="••••••••" required><button type="button" class="tpw" onclick="togglePw('lpw',this)">👁</button></div>
+        <div class="fe" id="lerr">Invalid email or password. Please check your details.</div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full" style="margin-top:6px">Sign In →</button>
+    </form>
+    <div class="divider">or</div>
+    <button class="btn btn-outline btn-full" onclick="demoLogin()">▶ Use Demo Account</button>
+    <div class="as" style="margin-top:20px">No account? <a onclick="goTo('register')">Register free</a></div>
+  </div>
+</div>
+
+<!-- ====================================================
+     REGISTER
+     ==================================================== -->
+<div id="page-register" class="page">
+  <div class="acard">
+    <div class="alogo"><div class="ali">⚡</div><div class="atitle">Create Account</div><div class="asub">Start your AI interview journey</div></div>
+    <form onsubmit="handleRegister(event)">
+      <div class="tc">
+        <div class="fg"><label class="fl">First Name</label><input type="text" class="fi" id="rfn" placeholder="Alex" required></div>
+        <div class="fg"><label class="fl">Last Name</label><input type="text" class="fi" id="rln" placeholder="Chen" required></div>
+      </div>
+      <div class="fg"><label class="fl">Email</label><input type="email" class="fi" id="remail" placeholder="you@example.com" required><div class="fe" id="rerr">Email already registered.</div></div>
+      <div class="fg"><label class="fl">Password</label>
+        <div class="pw-w"><input type="password" class="fi" id="rpw" placeholder="Create a strong password" required minlength="8" autocomplete="new-password"><button type="button" class="tpw" onclick="togglePw('rpw',this)">👁</button></div>
+        <div class="pw-rules" id="pwRules">
+          <div id="prLen">○ At least 8 characters</div>
+          <div id="prUpper">○ At least 1 uppercase letter (A–Z)</div>
+          <div id="prLower">○ At least 1 lowercase letter (a–z)</div>
+          <div id="prNum">○ At least 1 number (0–9)</div>
+          <div id="prSym">○ At least 1 special symbol (!@#$%^&*)</div>
+        </div>
+      </div>
+      <p class="hint">Choose a practice role after reviewing your resume.</p>
+      <button type="submit" class="btn btn-primary btn-full">Create Account →</button>
+    </form>
+    <div class="as" style="margin-top:20px">Have an account? <a onclick="goTo('login')">Sign in</a></div>
+  </div>
+</div>
+
+<!-- ====================================================
+     DASHBOARD
+     ==================================================== -->
+<div id="page-dashboard" class="page sidebar-page">
+  <div class="sidebar" id="sb0">
+    <div class="sb-nav" id="sbnav0"></div>
+    <div class="sb-bot"><div class="su"><div class="uav" id="av0">?</div><div><div class="un" id="un0">—</div><div class="ur">NexusAI Member</div></div></div>
+    <button class="btn btn-ghost btn-full" style="margin-top:10px" onclick="logout()">Sign Out</button></div>
+  </div>
+  <div class="dm">
+    <div class="dg-time" id="gtime">—</div>
+    <div class="dg-name" id="gname">Welcome 👋</div>
+    <div class="dg-sub">Your career intelligence overview</div>
+    <div class="srow">
+      <div class="sc-card"><div class="scl">Best Score</div><div class="scv o" id="ds-score">—</div><div class="scc">↗ interview sessions</div></div>
+      <div class="sc-card"><div class="scl">Interviews</div><div class="scv" id="ds-ivs">0</div><div class="scc" style="color:var(--t3)">Completed</div></div>
+      <div class="sc-card"><div class="scl">Skills Found</div><div class="scv g" id="ds-sk">—</div><div class="scc">↗ from your profile</div></div>
+      <div class="sc-card"><div class="scl">Top Match</div><div class="scv b" id="ds-match">—</div><div class="scc">↗ skill coverage</div></div>
+    </div>
+    <div class="rsc" id="rsc0">
+      <div class="rsi">📄</div>
+      <div><div class="rst-t" id="rst-t">No Resume Uploaded</div><div class="rst-s" id="rst-s">Upload your PDF resume to unlock job matching and AI interviews.</div></div>
+      <button class="btn btn-primary" onclick="goTo('resume')">Upload Resume →</button>
+    </div>
+    <div class="dgrid">
+      <div class="dcrd" onclick="goTo('resume')"><span class="dci">📄</span><div class="dct">Upload Resume</div><div class="dcd">PDF.js parses your file. NLP extracts only skills present in your actual resume text.</div><div class="dca">Upload Now <span>→</span></div></div>
+      <div class="dcrd" onclick="goTo('jobs')"><span class="dci">💼</span><div class="dct">Practice roles</div><div class="dcd">See which skills match a role or compare a job description.</div><div class="dca">Compare roles <span>→</span></div></div>
+      <div class="dcrd" onclick="goTo('interview')"><span class="dci">🤖</span><div class="dct">Mock Interview</div><div class="dcd">Choose a role, then practise with typed or spoken answers.</div><div class="dca">Start Interview <span>→</span></div></div>
+      <div class="dcrd" onclick="goTo('history')"><span class="dci">📈</span><div class="dct">History</div><div class="dcd">Review saved answers, practise weak topics and print a report.</div><div class="dca">View History <span>→</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     RESUME INTELLIGENCE — PREMIUM
+     ==================================================== -->
+<div id="page-resume" class="page sidebar-page">
+  <div class="sidebar" id="sb1"><div class="sb-nav" id="sbnav1"></div><div class="sb-bot"><div class="su"><div class="uav" id="av1">?</div><div><div class="un" id="un1">—</div><div class="ur">NexusAI Member</div></div></div><button class="btn btn-ghost btn-full" style="margin-top:10px" onclick="logout()">Sign Out</button></div></div>
+
+  <div class="pc resume-pc">
+    <div class="resume-orb resume-orb-a"></div>
+    <div class="resume-orb resume-orb-b"></div>
+
+    <div class="resume-head">
+      <div>
+        <div class="resume-kicker"><span class="pulse-dot"></span> RESUME SKILL MATCHER <span class="kicker-line"></span> LIVE</div>
+        <div class="ptitle resume-title">Resume <span>Intelligence</span></div>
+        <div class="psub resume-sub">Turn your resume into a measurable career profile — skills, gaps, job fit and interview readiness.</div>
+      </div>
+      <div class="resume-secure"><span>✦</span><div><b>Private by design</b><small>Only skill names and filename are saved; resume text stays in browser memory.</small></div></div>
+    </div>
+
+    <div class="resume-stat-row">
+      <div class="resume-stat"><div class="rs-icon">⌁</div><div><strong>400+</strong><span>skills in NLP library</span></div></div>
+      <div class="resume-stat"><div class="rs-icon cyan">◈</div><div><strong>4</strong><span>analysis stages</span></div></div>
+      <div class="resume-stat"><div class="rs-icon green">✓</div><div><strong>—</strong><span>skills need verification</span></div></div>
+      <div class="resume-stat"><div class="rs-icon purple">AI</div><div><strong>Live</strong><span>job-fit matching</span></div></div>
+    </div>
+
+    <div class="resume-main-grid">
+      <div class="resume-upload-column">
+        <div class="resume-engine-card">
+          <div class="engine-top">
+            <div class="engine-title"><span class="engine-icon">✦</span><div><b>Vocabulary Skill Matcher</b><small>Resume intelligence pipeline</small></div></div>
+            <div class="live-badge"><span></span> READY</div>
+          </div>
+          <div class="engine-message"><span class="engine-check">✓</span><div><strong>Evidence-first analysis</strong><p>PDF.js extracts your actual resume text. NexusAI only reports skills that are detected in the uploaded document — no fabricated experience.</p></div></div>
+        </div>
+
+        <div class="upload-shell">
+          <div class="upload-shell-head">
+            <div><div class="section-eyebrow">STEP 01 · SOURCE DOCUMENT</div><h2>Upload your resume</h2><p>Drop a PDF and let NexusAI build your career profile.</p></div>
+            <div class="upload-format"><span>PDF</span><span>TXT</span></div>
+          </div>
+
+          <div class="dz premium-dropzone" id="dz" onclick="document.getElementById('rfi').click()" ondragover="dzOver(event)" ondragleave="dzLeave()" ondrop="dzDrop(event)">
+            <input type="file" id="rfi" accept=".pdf,.txt" onchange="onFileSelect(event)">
+            <div class="drop-glow"></div>
+            <div class="upload-visual">
+              <div class="upload-ring ring-one"></div><div class="upload-ring ring-two"></div>
+              <div class="upload-icon-wrap"><span class="dzi" id="dzi">↑</span></div>
+            </div>
+            <div class="dzt" id="dzt">Drop your resume here</div>
+            <div class="dzs" id="dzs">PDF and TXT supported · <span>browse files</span></div>
+            <div class="drop-hint"><span>⌁</span> Drag & drop anywhere in this area</div>
+          </div>
+
+          <div class="upload-benefits">
+            <div><span>✓</span><p><b>Text extraction</b><small>Reads your actual document</small></p></div>
+            <div><span>✓</span><p><b>Skill detection</b><small>Matches evidence to our library</small></p></div>
+            <div><span>✓</span><p><b>Career matching</b><small>Feeds your job recommendations</small></p></div>
+          </div>
+        </div>
+
+        <div class="upr premium-progress" id="upr">
+          <div class="progress-head"><div><span class="progress-dot"></span><b id="plbl">Processing...</b></div><span class="progress-label">NEXUS PIPELINE</span></div>
+          <div class="pbw"><div class="pbf" id="pbf"></div></div>
+          <div class="progress-steps"><span>Extract</span><span>Analyze</span><span>Match</span><span>Profile</span></div>
+        </div>
+      </div>
+
+      <aside class="resume-side-card">
+        <div class="side-card-glow"></div>
+        <div class="side-card-head"><span class="section-eyebrow">AI CAREER PROFILE</span><span class="status-dot">●</span></div>
+        <div class="profile-orbit">
+          <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+          <div class="profile-core"><span>AI</span><small>READY</small></div>
+        </div>
+        <h3>Your career profile starts here.</h3>
+        <p>Once your resume is processed, this space becomes your live intelligence dashboard.</p>
+        <div class="profile-checklist">
+          <div><span>01</span><b>Extract</b><small>Text & skills</small></div>
+          <div><span>02</span><b>Understand</b><small>Projects & strengths</small></div>
+          <div><span>03</span><b>Compare</b><small>Role requirements</small></div>
+          <div><span>04</span><b>Recommend</b><small>Jobs & interview path</small></div>
+        </div>
+        <div class="side-note"><span>✦</span> No default skills. No fake scores. Results come from your uploaded resume.</div>
+      </aside>
+    </div>
+
+    <div class="resume-flow">
+      <div class="flow-head"><div><span class="section-eyebrow">HOW NEXUSAI WORKS</span><h2>From resume to interview-ready profile</h2></div><span class="flow-caption">Four connected intelligence stages</span></div>
+      <div class="flow-grid">
+        <div class="flow-card active"><div class="flow-number">01</div><div class="flow-icon">↥</div><h3>Extract</h3><p>Read the text that actually exists inside your resume.</p><span>PDF.js · NLP</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-card"><div class="flow-number">02</div><div class="flow-icon">⌘</div><h3>Understand</h3><p>Identify skill terms and allow the candidate to verify them.</p><span>Skill intelligence</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-card"><div class="flow-number">03</div><div class="flow-icon">◎</div><h3>Match</h3><p>Compare extracted skills against roles across departments.</p><span>Dynamic ranking</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-card"><div class="flow-number">04</div><div class="flow-icon">✦</div><h3>Prepare</h3><p>Turn your best job match into a personalized interview path.</p><span>Adaptive interview</span></div>
+      </div>
+    </div>
+
+    <div class="resume-trust-row">
+      <div class="trust-card"><span>◉</span><div><b>Evidence-based</b><small>Review detected terms before matching</small></div></div>
+      <div class="trust-card"><span>⌁</span><div><b>Role-aware</b><small>Department and job requirements matter</small></div></div>
+      <div class="trust-card"><span>▣</span><div><b>Interview connected</b><small>Your analysis flows into the next stage</small></div></div>
+    </div>
+
+    <div class="sk-sec premium-skills" id="skSec">
+      <div class="skills-heading"><div><span class="section-eyebrow">STEP 02 · RESULTS</span><h2>Resume intelligence report</h2><p>Your detected skill terms and the gaps that may matter for your target role.</p></div><button class="btn btn-primary" onclick="goTo('jobs')">Compare roles →</button></div>
+      <div class="sk2">
+        <div class="skp premium-skp"><div class="skpl m"><span>✓</span> Skill Profile <em id="mCount">0</em></div><div class="chips" id="mChips"></div></div>
+        <div class="skp premium-skp"><div class="skpl ms"><span>!</span> <strong id="gapRole">Suggested role</strong> <em id="msCount">0</em></div><div class="chips" id="msChips"></div></div>
+      </div>
+      <div id="rawTextPreview" class="premium-raw-preview"></div>
+      <section class="portfolio-panel">
+        <h2>Verify your skill profile</h2>
+        <p class="portfolio-muted">Resume matching detects written terms, not proficiency. Remove incorrect matches, and add only skills you can demonstrate (for example C or Go). Separate skills with commas.</p>
+        <label for="reviewSkills">Skills selected for matching</label>
+        <textarea id="reviewSkills" rows="3"></textarea>
+        <button class="btn btn-outline" onclick="saveReviewedSkills()">Save reviewed skill profile</button>
+      </section>
+      <button class="btn btn-primary mobile-result-btn" onclick="goTo('jobs')">Continue to Job Matching →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     JOBS
+     ==================================================== -->
+<div id="page-jobs" class="page sidebar-page">
+  <div class="sidebar" id="sb2"><div class="sb-nav" id="sbnav2"></div><div class="sb-bot"><div class="su"><div class="uav" id="av2">?</div><div><div class="un" id="un2">—</div><div class="ur">NexusAI Member</div></div></div><button class="btn btn-ghost btn-full" style="margin-top:10px" onclick="logout()">Sign Out</button></div></div>
+  <div class="pc">
+    <div class="pheader"><div class="ptitle">Practice roles</div><div class="psub" id="jSub">Dynamically ranked from your extracted skills.</div></div>
+    <div class="setup-panel"><div><h2>Interview preferences</h2><p class="hint">Practise with Nova, your professional virtual interviewer. Test the voice before starting.</p></div><p class="hint">English interviews · Type or speak your answers. Each new role session gets a different HR and managerial question combination. Follow-up questions depend on your response.</p><div class="voice-tools"><button class="btn btn-outline" onclick="testVoice()">▶ Test interviewer voice</button><button class="btn btn-ghost" onclick="testVoice(true)">Test Windows voice</button></div><p id="voiceTestStatus" class="voice-status" role="status">Check your speaker volume before the interview.</p><audio id="testAudio" hidden controls preload="none"></audio></div>
+ <details class="portfolio-panel" id="subjectSetup"><summary>Engineering subject viva</summary><p class="hint">Choose a full three-round subject viva or a quick five-question session. Each round requires 60% to advance. Add custom topics for subjects outside the catalog.</p><div class="setup-fields"><label>Engineering branch<select id="subjectBranch" onchange="updateSubjectList()"></select></label><label>Subject<select id="subjectTitle" onchange="chooseSubject()"></select></label></div><input hidden id="customSubject" maxlength="80" aria-label="Custom subject" placeholder="Subject name"><input hidden id="subjectTopics" maxlength="540" aria-label="Subject topics" placeholder="Topics separated by commas"><label class="viva-choice">Viva format<select id="subjectDepth"><option value="full">Full viva · 3 rounds / 9 questions</option><option value="quick">Quick practice · 1 round / 5 questions</option></select></label><button class="btn btn-primary" onclick="startSubject()">Start subject viva →</button></details>
+ <details class="portfolio-panel" id="posting">
+<summary>Compare a job description</summary>
+<p class="hint">Paste a posting you found. Review the extracted skills to remove optional requirements. The posting text stays in this tab.</p>
+<label for="jdTitle">Role title</label><input id="jdTitle" oninput="field('jdResult').replaceChildren()" maxlength="80" placeholder="Junior Web Developer">
+<label for="jdBody">Job description</label><textarea id="jdBody" oninput="field('jdSkills').value='';field('jdResult').replaceChildren()" rows="4" maxlength="20000"></textarea>
+<button class="btn btn-outline" onclick="extractJD()">Find skills</button>
+<label for="jdSkills">Required skills, separated by commas</label><input id="jdSkills" oninput="field('jdResult').replaceChildren()" maxlength="800" placeholder="HTML, CSS, JavaScript, Git">
+<button class="btn btn-primary" onclick="compareJD()">Compare skills</button>
+<div id="jdResult" aria-live="polite"></div></details>
+<div class="filters"><input id="roleSearch" type="search" aria-label="Search roles" placeholder="Search roles or skills" oninput="drawRoles()">
+<select id="branch" aria-label="Department" onchange="drawRoles()"></select>
+<button class="btn btn-outline" onclick="goTo('resume')">Review resume</button></div>
+<div id="jGrid" class="jgrid"></div>
+  </div>
+</div>
+
+<!-- ====================================================
+     INTERVIEW
+     ==================================================== -->
+<div id="page-interview" class="page">
+  <div class="iv-layout">
+    <div class="iv-left">
+      <section class="camera-card" aria-label="Your camera preview">
+        <div class="camera-card-header"><div><strong>Your camera</strong><span id="cameraState" class="camera-state" role="status">Camera off</span></div><button class="btn btn-outline camera-toggle" id="cameraSwitch" aria-pressed="false" onclick="toggleCamera()">Enable camera</button></div>
+        <div class="wcam-wrap">
+          <video id="wcamVideo" autoplay muted playsinline aria-label="Live camera preview"></video>
+          <div id="lighting" aria-live="polite"></div>
+          <div class="wcam-overlay" id="wcamOverlay">Camera off · optional preview</div>
+        </div>
+        <p class="camera-privacy">Local preview only · not recorded or scored</p>
+      </section>
+      <div class="avc">
+        <div class="professional-stage">
+          <div class="professional-coach listening" id="avFace" data-coach="nova" role="img" aria-label="Original realistic virtual interviewer Nova">
+            <img class="professional-rest" src="/assets/nova-listening.png" alt="" aria-hidden="true" width="352" height="352" decoding="async">
+            <img class="professional-speaking" src="/assets/nova-speaking.gif" alt="" aria-hidden="true" width="352" height="352" decoding="async">
+            <span class="digital-label"><span></span> VIRTUAL INTERVIEWER</span>
+          </div>
+        </div>
+      </div>
+      <h2 class="coach-name" id="coachName">Nova</h2><p id="coachLanguage" class="hint coach-language">English</p><div class="wf idle" id="wf">
+        <div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div>
+      </div>
+      <div class="avs"><span class="avsd"></span><span id="avStat">Interview Coach — Ready</span></div>
+      <div class="interview-role">
+        <div class="io">Interviewing for:</div>
+        <div style="font-family:var(--fd);font-weight:700;font-size:1.05rem;color:var(--o2);margin-top:5px" id="ivJobTitle">—</div>
+        <div style="font-size:.8rem;color:var(--t3);margin-top:5px" id="ivCompany">—</div>
+      </div>
+    </div>
+    <div class="iv-right">
+      <div class="iprow">
+        <div class="io"><span id="roundStageLabel">ROUND</span> · Q <span id="qNum">1</span>/<span id="qTot">ADAPTIVE</span></div>
+        <div class="ipbar"><div class="ipfill" id="ipFill" style="width:20%"></div></div>
+        <div class="timerv" id="timerD">NO TIME LIMIT</div>
+      </div>
+      <div class="round-track" id="roundTrack" aria-label="Interview round progress"></div><div class="qcard">
+        <div class="qtag" id="qTag">Question</div>
+        <div class="round-badge-new" id="roundBadge"></div><p id="questionContext" class="question-context" hidden></p><div class="qtext" id="qText">Loading...</div><div class="voice-tools"><button class="btn btn-outline replay" onclick="replayQuestion()">▶ Replay interviewer</button><button class="btn btn-ghost" onclick="replayQuestion(true)">Play Windows voice</button></div><p id="speechNotice" class="voice-status" role="status"></p><audio id="interviewAudio" hidden controls preload="none"></audio>
+      </div>
+      <div class="round-gate" id="roundGate"></div>
+      <div class="aarea" id="answerArea">
+        <div class="stts" id="sttPanel">
+          <div class="io" style="margin-bottom:6px">🎤 Live Transcription:</div>
+          <div id="sttText">Speak to see your words appear here...</div>
+        </div>
+        <textarea class="ata" maxlength="3500" id="ansTA" placeholder="Type your answer, or use the microphone button below. Your speech will appear here in real time."></textarea>
+        <div class="rbrow">
+          <div class="rbtn" id="rbtn" onclick="toggleMic()">🎤</div>
+          <div class="ri"><strong id="recStat">Click to Record</strong><span id="recHint">Web Speech API · Voice service may process audio externally</span></div>
+        </div>
+      </div>
+      <div class="iacts interview-actions" id="mainActions">
+        <button class="btn btn-ghost" onclick="skipQ()">Skip Question</button>
+        <button class="btn btn-ghost end-round-btn" onclick="endCurrentRound()">End Round</button>
+        <button class="btn btn-primary" onclick="nextQ()">Submit Answer →</button>
+      </div>
+      <section id="closingPanel" class="closing-panel" hidden>
+        <h3>Ask your interviewer</h3>
+        <p class="hint">Practise asking about the role, training or the selection process. Replies are simulated guidance, not actual employer information. This conversation is not scored.</p>
+        <div id="closingLog" aria-live="polite" class="closing-log"></div>
+        <label for="candidateQuestion">Your question</label>
+        <textarea id="candidateQuestion" rows="3" maxlength="500" placeholder="What would be expected of a fresher in this role?"></textarea>
+        <div class="closing-actions"><span id="closingCount" class="hint">0/3 questions asked</span><button class="btn btn-outline" id="askInterviewer" onclick="askInterviewer()">Ask interviewer</button></div>
+        <button class="btn btn-primary btn-full" onclick="finishClosing()">Finish interview &amp; view report →</button>
+      </section>
+      <div class="end-interview-row">
+        <button class="end-interview-btn" onclick="endInterviewEarly()">End Interview</button>
+        <span>Ending a round early counts remaining questions as skipped.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     RESULTS
+     ==================================================== -->
+<div id="page-results" class="page sidebar-page">
+  <div class="sidebar" id="sb3"><div class="sb-nav" id="sbnav3"></div><div class="sb-bot"><div class="su"><div class="uav" id="av3">?</div><div><div class="un" id="un3">—</div><div class="ur">NexusAI Member</div></div></div><button class="btn btn-ghost btn-full" style="margin-top:10px" onclick="logout()">Sign Out</button></div></div>
+  <div class="rl">
+    <div class="pheader"><div class="ptitle">Performance Report</div><div class="psub">Practice rubric, not a hiring or psychological assessment.</div></div>
+    <div class="rhcard">
+      <div class="sc-wrap">
+        <div class="sc-circle">
+          <svg class="sc-svg" viewBox="0 0 140 140">
+            <defs><linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient></defs>
+            <circle class="sc-track" cx="70" cy="70" r="65"/>
+            <circle class="sc-fill" cx="70" cy="70" r="65" id="scFill"/>
+          </svg>
+          <div class="sc-txt"><div class="sc-num" id="rScore">—</div><div class="sc-pct" id="scoreUnit">/100</div></div>
+        </div>
+      </div>
+      <div class="rs-sum">
+        <div class="rrbadge" id="rBadge">Role</div>
+        <div class="rrt" id="rTitle">Analyzing...</div>
+        <div class="rrd" id="rDesc">—</div>
+      </div>
+    </div>
+    <div id="unsavedReport" hidden class="evidence-row">Report not saved in history. <button class="btn btn-outline" onclick="retrySaveReport()">Retry saving report</button></div><div class="export-actions"><button class="btn btn-primary" onclick="printReport()">Save full report as PDF</button><button class="btn btn-outline" onclick="printReport(true)">Save questions as PDF</button><a class="btn btn-ghost" onclick="goTo('history')">Interview history</a></div>
+    <section class="coaching-panel" id="fbItems" aria-label="Personalized practice feedback"></section>
+    <div class="bgrid">
+      <div class="bcrd"><span class="bic">🎯</span><div class="bscore o" id="b1">—</div><div class="blbl">Concept Coverage</div></div>
+      <div class="bcrd"><span class="bic">💬</span><div class="bscore g" id="b2">—</div><div class="blbl">Text Clarity</div></div>
+      <div class="bcrd"><span class="bic">🚫</span><div class="bscore" id="b3" style="color:var(--blue)">—</div><div class="blbl">Filler Control</div></div>
+      <div class="bcrd"><span class="bic">⚡</span><div class="bscore o" id="b4">—</div><div class="blbl">Response Completion</div></div>
+    </div>
+    <div class="two-panel">
+      <div class="rpanel">
+        <div class="rpanel-t">📊 Practice rubric breakdown</div>
+        <div id="skillBarsEl"></div>
+      </div>
+      <div class="rpanel">
+        <div class="rpanel-t">📝 Speech Analysis</div>
+        <div id="speechAnalysis"></div>
+      </div>
+    </div>
+    <section id="evidencePanel" class="portfolio-panel"></section>
+    <section id="practicePanel" class="portfolio-panel"></section>
+    <section id="progressPanel" class="portfolio-panel"></section>
+    <div style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-lg" onclick="retryLastInterview()">Retry Interview →</button>
+      <button class="btn btn-ghost btn-lg" onclick="goTo('jobs')">Compare roles</button>
+      <button class="btn btn-ghost btn-lg" onclick="goTo('dashboard')">Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     HISTORY
+     ==================================================== -->
+<div id="page-history" class="page sidebar-page">
+  <div class="sidebar" id="sb4"><div class="sb-nav" id="sbnav4"></div><div class="sb-bot"><div class="su"><div class="uav" id="av4">?</div><div><div class="un" id="un4">—</div><div class="ur">NexusAI Member</div></div></div><button class="btn btn-ghost btn-full" style="margin-top:10px" onclick="logout()">Sign Out</button></div></div>
+  <div class="pc">
+    <div class="pheader"><div class="ptitle">Interview History</div><div class="psub">Your saved practice sessions. You can delete them any time.</div></div>
+    <div class="history-tools"><input type="search" id="historySearch" placeholder="Find a session by role, branch or language" oninput="initHistory()"/><button class="btn btn-outline" onclick="printQuestionLibrary()">Save all asked questions as PDF</button><button class="btn btn-ghost" onclick="deleteHistory()">Delete all history</button></div><div id="historySummary"></div><div class="hl" id="histList"></div>
+  </div>
+</div>
+
+<!-- ====================================================
+     JAVASCRIPT ENGINE
+     ==================================================== -->
+
+
+<!-- PDF.js must load after body -->
+
+<script src="/js/catalog.js"></script>
+<script src="/js/engine.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/roles.js"></script><script src="/js/engineering.js"></script><script src="/js/coaches.js"></script><script src="/js/adaptive.js"></script><script src="/js/speech.js"></script><script src="/js/app.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/semantic.js"></script><script src="/js/feedback.js"></script><script src="/js/reports.js"></script><script src="/js/portfolio.js"></script>
+</body>
+</html>

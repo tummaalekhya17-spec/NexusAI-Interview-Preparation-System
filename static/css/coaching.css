@@ -1,0 +1,83 @@
+/* Camera and interviewer occupy a separate panel in normal document flow.
+   Desktop sticky panel starts BELOW the 74px fixed navigation, never under it. */
+#page-interview .iv-layout{align-items:start}
+#page-interview .iv-left{position:sticky!important;top:88px!important;align-self:start;max-height:calc(100vh - 102px);max-height:calc(100dvh - 102px);overflow-y:auto!important;overflow-x:hidden!important;padding:16px 18px 18px!important;gap:5px;justify-content:flex-start!important;scrollbar-width:thin;scrollbar-color:#46617c transparent}
+#page-interview .camera-card{width:100%;max-width:380px;border:1px solid #47627c;background:#0d192a;border-radius:16px;padding:10px 12px 8px;flex-shrink:0}
+.camera-card-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.camera-card-header strong{display:block;font-size:.9rem;color:#f3f7ff;line-height:1.3}
+.camera-state{display:block;color:#9cb4cc;font-size:.68rem;margin-top:3px}
+.camera-state[data-state=live]{color:#83e9be}
+.camera-state[data-state=error]{color:#ffb7aa}
+.camera-toggle.btn{font-size:.73rem;padding:7px 10px;white-space:normal;line-height:1.3;flex-shrink:0;color:#d9eafa!important}
+#page-interview .wcam-wrap{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;height:clamp(112px,20vh,170px)!important;display:block!important;border-radius:10px!important;z-index:auto!important;overflow:hidden;background:#080e18;box-shadow:none!important}
+#page-interview .wcam-wrap video{object-fit:contain!important;object-position:center;background:#080e18}
+#page-interview #lighting{position:absolute;left:0;right:0;bottom:0;font-size:.68rem;line-height:1.3;padding:4px 6px;background:#08121cce;color:#afe9d6;pointer-events:none}
+#page-interview #lighting:empty{display:none}
+#page-interview .wcam-overlay{padding:8px;font-size:.78rem;line-height:1.4;color:#c5d8e9!important}
+#page-interview .wcam-overlay.hidden{display:none!important}
+.camera-privacy{color:#aabed0;text-align:center;font-size:.65rem;margin:6px 0 0;line-height:1.3}
+#page-interview .avc{width:100%;max-width:320px;margin:0!important;flex-shrink:0}
+#page-interview .coach-name{font-size:1.25rem!important;line-height:1.2;margin:0!important}
+#page-interview .coach-language{font-size:.8rem;margin:0!important}
+#page-interview .wf{height:20px}
+#page-interview .avs{font-size:.78rem;margin:0}
+.interview-role{margin-top:6px;text-align:center;line-height:1.35}
+#page-interview .iv-right{overflow:visible!important;min-height:0!important}
+#page-interview .qcard{scroll-margin-top:94px}
+/* Original, generated human interviewer.
+   Static listening portrait is the first frame of the local speech animation.
+   Speech-state changes select the animated image; no video/live lip-sync service. */
+.professional-stage{position:relative;display:grid;place-items:center;height:clamp(190px,35vh,275px);width:100%;isolation:isolate;overflow:hidden;border-radius:16px;background:#0c1728}
+.professional-coach{height:100%;max-width:100%;aspect-ratio:1;position:relative;overflow:hidden;background:#142039;border:1px solid #52677d;border-radius:15px;box-shadow:0 9px 25px #07111b80}
+.professional-coach img{width:100%;height:100%;inset:0;object-fit:contain;object-position:center;position:absolute;display:block;pointer-events:none}
+.professional-speaking{opacity:0}
+.professional-coach.talking .professional-speaking{opacity:1}
+.professional-coach .digital-label{bottom:7px;font-size:.58rem;padding:5px 8px;z-index:2;background:#0b1628e0}
+@media(max-height:800px){.professional-stage{height:205px}#page-interview .iv-left{padding:12px!important;gap:3px}#page-interview .wcam-wrap{height:138px!important}}
+@media(max-height:630px){.professional-stage{height:170px}#page-interview .wcam-wrap{height:110px!important}}
+@media(max-width:900px){#page-interview .iv-left{position:relative!important;top:auto!important;max-height:none!important;overflow:visible!important;padding:18px!important}.professional-stage{height:250px}#page-interview .wcam-wrap{height:160px!important}}
+@media(prefers-reduced-motion:reduce){.professional-coach.talking .professional-speaking{opacity:0}}
+/* Coaching report: evidence first, action-oriented, readable. */
+.coaching-panel{background:#111e32;border:1px solid #3e5974;border-radius:20px;padding:26px;margin:0 0 24px;color:#ecf3ff}
+.coaching-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.coaching-head h2{font-size:1.35rem;line-height:1.3;margin:0 0 7px;color:#f4f8ff;letter-spacing:-.02em}
+.coaching-head p{color:#b9cde3;font-size:.9rem;margin:0;line-height:1.55}
+.coaching-status{align-self:flex-start;padding:6px 10px;border:1px solid #5c748c;background:#182b42;border-radius:8px;white-space:nowrap;font-size:.75rem;color:#d5e8fb;font-weight:700}
+.coaching-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 20px}
+.coaching-kpi{background:#0c1828;border:1px solid #3a5269;border-radius:12px;padding:14px 12px}
+.coaching-kpi strong{display:block;font:700 1.35rem/1.15 var(--fd);color:#e6f2fd}
+.coaching-kpi span{display:block;margin-top:5px;font-size:.78rem;color:#b3c7da}
+.coaching-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.coaching-card{padding:16px;background:#0e1b2c;border:1px solid #3a5269;border-radius:13px;min-width:0}
+.coaching-card h3,.coaching-section h3{font-size:1rem;margin:0 0 12px;color:#f4f8ff}
+.coaching-card.good h3{color:#9be6bd}.coaching-card.improve h3{color:#ffd39f}
+.coaching-list{padding-left:19px;margin:0;display:grid;gap:12px;color:#d3e2f1;font-size:.87rem;line-height:1.55}
+.coaching-list li strong{display:block;color:#f0f6ff;font-size:.88rem}
+.coaching-list li p{margin:3px 0 0;color:#bfd0df}
+.coaching-section{margin-top:22px}
+.coaching-topic-list{display:flex;flex-wrap:wrap;gap:7px}
+.coaching-topic{padding:6px 10px;border-radius:8px;background:#3c2d24;border:1px solid #815e3f;color:#ffe1bb;font-size:.8rem}
+.coaching-focus{border:1px solid #415b75;border-left:3px solid #e4af68;background:#15263b;border-radius:10px;padding:14px;margin-top:9px}
+.coaching-focus-title{font-weight:700;line-height:1.5;color:#f3f7ff;margin:0}
+.coaching-focus .hint{font-size:.78rem!important;margin:5px 0;color:#c3d6e7!important}
+.coaching-focus p{font-size:.88rem;line-height:1.55;margin:8px 0;color:#d7e6f4;overflow-wrap:anywhere}
+.coaching-focus button{font-size:.78rem;padding:6px 10px;margin-top:5px}
+.coaching-plan{display:grid;gap:9px}
+.coaching-step{display:flex;gap:12px;border:1px solid #3a526b;border-radius:10px;padding:13px;background:#0e1c2e}
+.coaching-step .step-label{flex:0 0 58px;color:#ffcd8c;font-size:.78rem;font-weight:800;align-self:start}
+.coaching-step strong{color:#f1f7ff;display:block;font-size:.9rem}
+.coaching-step p{margin:3px 0 0;color:#c5d6e6;font-size:.85rem;line-height:1.5}
+.coaching-note{margin:15px 0 0;color:#acbfd4;font-size:.76rem;line-height:1.5}
+.answer-coaching{margin:10px 0;padding:12px;border-left:3px solid #83add3;background:#172a40;border-radius:7px;line-height:1.55}
+.answer-coaching p{margin:6px 0;color:#dceafa;font-size:.84rem;overflow-wrap:anywhere}
+@media(max-width:650px){.coaching-panel{padding:16px}.coaching-head{display:block}.coaching-status{display:inline-block;margin-top:8px}.coaching-grid{grid-template-columns:1fr}.coaching-kpi{padding:10px 7px}.coaching-kpi strong{font-size:1.13rem}.coaching-kpi span{font-size:.69rem}}
+/* At a laptop/desktop size, the question pane scrolls independently.
+   The video remains in the left panel below navigation even at browser zoom. */
+@media(min-width:901px){
+  #page-interview.active .iv-layout{width:100%;height:calc(100vh - 74px);height:calc(100dvh - 74px);min-height:0!important;margin:74px auto 0!important;padding:14px 18px 18px!important;align-items:stretch;overflow:hidden}
+  #page-interview .iv-left{position:relative!important;top:auto!important;align-self:stretch;min-height:0;max-height:100%;overflow:auto!important}
+  #page-interview .iv-right{min-height:0;max-height:100%;overflow-y:auto!important;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#57718d transparent}
+  #page-interview .iv-right .aarea{flex:none}
+  #page-interview .iv-right>*{flex-shrink:0}
+}
+#practicePanel{scroll-margin-top:96px}
