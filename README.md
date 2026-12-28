@@ -1,6 +1,86 @@
 # NexusAI · Engineering Interview Studio 5.2 (Adaptive English Coaching)
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Version-5.2-blue?style=for-the-badge" />
+</p>
+
+
 An explainable mock-interview and career-preparation application for engineering students, evolved from the final-year project **AI-Powered Interview Evaluation and Career Recommendation System Using Multimodal Analysis**.
+
+---
+
+## 🎯 Problem Statement
+
+Engineering students often lack access to structured interview practice, personalized performance feedback and career guidance aligned with their technical skills.
+
+NexusAI addresses this problem through an interactive mock-interview platform that combines resume analysis, adaptive questioning, speech interaction and explainable performance evaluation.
+
+## 🚀 Project Highlights
+
+| Feature | Capability |
+|---|---|
+| Career Preparation | 46 curated practice-role templates |
+| Engineering Viva | 35 subjects across 21 branch categories |
+| Question Diversity | 4,096 question-set combinations per managerial and HR round |
+| Adaptive Interviews | Answer-dependent follow-up questions |
+| Resume Analysis | Text-based PDF and TXT resume parsing |
+| Virtual Interviewer | Animated professional interviewer with voice interaction |
+| Performance Evaluation | Explainable rubric-based scoring and feedback |
+| Interview History | Account-specific reports and revisions |
+| Report Export | Interview reports and questions saved as PDF |
+
+## 💡 Project Objectives
+
+- Provide structured and interactive interview practice.
+- Identify skill gaps through resume-based analysis.
+- Improve technical and professional communication skills.
+- Provide personalized career preparation guidance.
+- Track interview performance and learning progress.
+
+## 🔄 Application Workflow
+
+
+```text
+    Register / Sign In
+            |
+            v
+       Upload Resume
+            |
+            v
+      Skill Extraction
+            |
+            v
+   Role / Subject Selection
+            |
+            v
+      Interview Setup
+            |
+            v
+  Interactive Mock Interview
+            |
+            v
+   Performance Evaluation
+            |
+            v
+ Feedback & Recommendations
+            |
+            v
+ Save History & Export Reports
+```
+
+
+> **Project Scope:** An educational interview preparation application using rule-based adaptive questioning and explainable evaluation. It is not a production recruitment or automated hiring system.
+
+---
+
+
+
+
 
 ## Update an existing 4.x or 5.x installation
 
