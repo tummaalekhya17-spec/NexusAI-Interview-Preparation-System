@@ -5,7 +5,8 @@ from urllib.parse import urlparse
 from http.cookies import SimpleCookie
 from contextlib import contextmanager
 from datetime import datetime, timezone
-import hashlib, hmac, json, mimetypes, os, re, secrets, sqlite3
+import hashlib, hmac, json, mimetypes, os, re, secrets, sqlite3, time, threading
+from collections import OrderedDict
 from speech import synthesize, LANGS
 
 ROOT = Path(__file__).resolve().parent
@@ -13,6 +14,21 @@ STATIC = ROOT / "static"
 DB_PATH = Path(os.environ.get("NEXUS_DB", ROOT / "data" / "nexus.sqlite3"))
 MAX_BODY = 2_000_000
 SESSION_TTL = 604800
+RATE_LOCK = threading.Lock()
+RATE_BUCKETS = OrderedDict()
+
+def rate_allowed(key, limit, window=600):
+    current = time.monotonic()
+    with RATE_LOCK:
+        while RATE_BUCKETS and next(iter(RATE_BUCKETS.values()))[0] <= current - window:
+            RATE_BUCKETS.popitem(last=False)
+        start, count = RATE_BUCKETS.get(key, (current, 0))
+        if current - start >= window: start, count = current, 0
+        if count >= limit: return False
+        if key not in RATE_BUCKETS and len(RATE_BUCKETS) >= 20000: return False
+        RATE_BUCKETS[key] = (start, count + 1)
+        return True
+
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -77,12 +93,26 @@ def str_field(d, k, maxlen):
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "NexusAI"
+    def end_headers(self):
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Permissions-Policy", "camera=(self), microphone=(self), geolocation=()")
+        self.send_header("Content-Security-Policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self'")
+        if os.environ.get("NEXUS_SECURE_COOKIE")=="1":
+            self.send_header("Strict-Transport-Security", "max-age=31536000")
+        super().end_headers()
+
+    def setup(self):
+        super().setup()
+        self.connection.settimeout(20)
+
     def respond(self, status, obj, cookie=None):
         body=json.dumps(obj, ensure_ascii=False).encode()
         self.send_response(status)
         self.send_header("Content-Type","application/json; charset=utf-8")
         self.send_header("Cache-Control","no-store")
         self.send_header("X-Content-Type-Options","nosniff")
+        if status == 429: self.send_header("Retry-After", "600")
         if cookie: self.send_header("Set-Cookie",cookie)
         self.send_header("Content-Length",str(len(body))); self.end_headers()
         self.wfile.write(body)
@@ -139,6 +169,15 @@ class Handler(BaseHTTPRequestHandler):
         p=urlparse(self.path).path
         try:
             d=self.read_json()
+            ip=self.client_address[0]
+            # Do not trust arbitrary client-supplied forwarding headers.
+            limits={"/api/login":120,"/api/register":30,"/api/demo":150}
+            if p in limits and not rate_allowed((p,ip),limits[p]):
+                self.respond(429,{"error":"Too many requests. Try again in 10 minutes."}); return
+            if p=="/api/login" and isinstance(d.get("email"),str):
+                email=d["email"].strip().lower()[:254]
+                if not rate_allowed((p,ip,email),8):
+                    self.respond(429,{"error":"Too many login attempts. Try again in 10 minutes."}); return
             with db() as c:
                 if p=="/api/register":
                     email=str_field(d,"email",254).lower()
@@ -163,7 +202,9 @@ class Handler(BaseHTTPRequestHandler):
                     self.login(c,c.execute("SELECT * FROM users WHERE id=?",(uid,)).fetchone())
                 elif p=="/api/logout":
                     c.execute("DELETE FROM sessions WHERE token_hash=?",(digest(self.token()),))
-                    self.respond(200,{"ok":True},"nexus_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0")
+                    cookie="nexus_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0"
+                    if os.environ.get("NEXUS_SECURE_COOKIE")=="1": cookie+="; Secure"
+                    self.respond(200,{"ok":True},cookie)
                 else:
                     u=self.viewer(c)
                     if not u: self.respond(401,{"error":"Sign in first"}); return
@@ -200,6 +241,10 @@ class Handler(BaseHTTPRequestHandler):
                         if not isinstance(r.get("evidence"),list) or len(r["evidence"])>64: raise ValueError("Invalid evidence")
                         qa=r.get("closingQA",[])
                         if not isinstance(qa,list) or len(qa)>3 or any(not isinstance(x,dict) or not isinstance(x.get("question"),str) or len(x["question"])>500 or not isinstance(x.get("reply"),str) or len(x["reply"])>900 for x in qa): raise ValueError("Invalid closing Q&A")
+                        if len(json.dumps(r).encode()) > 250000: raise ValueError("Report too large")
+                        if any(not isinstance(x,dict) for x in r["evidence"]): raise ValueError("Invalid evidence item")
+                        if c.execute("SELECT COUNT(*) FROM interviews WHERE user_id=?",(u["id"],)).fetchone()[0] >= (30 if u["is_demo"] else 200):
+                            self.respond(409,{"error":"History limit reached. Delete old history before saving more."}); return
                         # Practice scores are computed by the documented client rubric, not verified credentials.
                         r.pop("id",None); r.pop("uid",None); r.pop("ts",None); r.pop("revisions",None)
                         created=now()
